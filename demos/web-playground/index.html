@@ -1,143 +1,292 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="obsidian-brass">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherMotion — Interactive Physics Playground</title>
+  <title>AetherMotion — Physics &amp; Craft Playground</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #a855f7;
+    :root,
+    [data-theme="obsidian-brass"] {
+      --bg: #141416;
+      --surface: #1c1c20;
+      --surface-elevated: #242429;
+      --border: #2e2e35;
+      --text: #f4f4f0;
+      --muted: #8e8e98;
+      --accent: #d4a574;
+      --accent-text: #141416;
     }
+
+    [data-theme="ember-stone"] {
+      --bg: #1c1917;
+      --surface: #262220;
+      --surface-elevated: #302b28;
+      --border: #3a3430;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --accent: #e07a38;
+      --accent-text: #1c1917;
+    }
+
+    [data-theme="sage-studio"] {
+      --bg: #151915;
+      --surface: #1e241e;
+      --surface-elevated: #272f27;
+      --border: #323c32;
+      --text: #edf2eb;
+      --muted: #94a396;
+      --accent: #7ca982;
+      --accent-text: #151915;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 20% 20%, #172033 0%, var(--bg) 60%);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 40px 24px;
+      padding: 40px 24px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 32px;
+      transition: background 240ms ease, color 240ms ease;
     }
-    header { text-align: center; max-width: 680px; }
-    h1 {
-      font-size: 2.5rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    header {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 8px;
     }
-    p { color: var(--muted); line-height: 1.5; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      width: 100%;
-      max-width: 1000px;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
+
+    header p {
+      color: var(--muted);
+      max-width: 540px;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .theme-switcher {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .theme-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1040px;
+    }
+
     .card {
+      grid-column: span 6;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 10px;
       padding: 24px;
-      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-    .card h2 { font-size: 1.1rem; color: var(--text); }
+
+    .card.wide { grid-column: span 8; }
+    .card.narrow { grid-column: span 4; }
+
+    @media (max-width: 780px) {
+      .card, .card.wide, .card.narrow { grid-column: span 12; }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .mono-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
     .btn {
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #0b0f17;
-      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
       align-self: flex-start;
     }
-    .tilt-box {
-      height: 140px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(168,85,247,0.2));
-      border: 1px solid rgba(255,255,255,0.18);
-      display: grid;
-      place-items: center;
-      font-weight: 600;
-      user-select: none;
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .spring-ball {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
-    }
+
     .track {
-      height: 60px;
-      background: rgba(255,255,255,0.03);
-      border-radius: 10px;
+      height: 64px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       display: flex;
       align-items: center;
-      padding: 0 8px;
+      padding: 0 10px;
       overflow: hidden;
     }
+
+    .spring-ball {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--accent);
+    }
+
+    .tilt-box {
+      height: 136px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text);
+      user-select: none;
+    }
+
     .stagger-list { display: flex; gap: 8px; }
     .stagger-item {
       flex: 1;
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(168, 85, 247, 0.25);
-      border: 1px solid rgba(168, 85, 247, 0.5);
+      height: 48px;
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>AetherMotion Playground</h1>
-    <p>Unified physics-based animations for Windows (.exe), Android, and Web. Move your cursor, click, and test the shared spring solver live.</p>
+    <div>
+      <div class="brand-tag">MAXCESxWINS / AetherMotion</div>
+      <h1>Physics &amp; Craft Playground</h1>
+      <p>Unified spring motion paired with grounded, non-generic dark palettes. No purple-cyan gradients, no decorative blur blobs.</p>
+    </div>
+
+    <div class="theme-switcher" role="group" aria-label="Dark Theme Selector">
+      <button class="theme-btn active" onclick="setTheme('obsidian-brass', this)">Obsidian Brass</button>
+      <button class="theme-btn" onclick="setTheme('ember-stone', this)">Ember Stone</button>
+      <button class="theme-btn" onclick="setTheme('sage-studio', this)">Sage Studio</button>
+    </div>
   </header>
 
-  <main class="grid">
-    <!-- 1. Spring Physics -->
-    <section class="card">
-      <h2>1. Damped Spring Solver</h2>
-      <p>Shared math across TS, Kotlin & C#.</p>
+  <main class="bento">
+    <section class="card wide">
+      <div class="card-header">
+        <h2>1. Damped Spring Solver</h2>
+        <span class="mono-badge">stepSpring(dt)</span>
+      </div>
+      <p>Identical harmonic oscillator math running across Windows (.exe), Android, and Web.</p>
       <div class="track"><div class="spring-ball" id="ball"></div></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" onclick="launchSpring('snappy')">Snappy</button>
-        <button class="btn" onclick="launchSpring('bouncy')">Bouncy</button>
-        <button class="btn" onclick="launchSpring('heavy')">Heavy</button>
+        <button class="btn btn-ghost" onclick="launchSpring('bouncy')">Bouncy</button>
+        <button class="btn btn-ghost" onclick="launchSpring('heavy')">Heavy</button>
       </div>
     </section>
 
-    <!-- 2. 3D Perspective Tilt -->
+    <section class="card narrow">
+      <div class="card-header">
+        <h2>2. Magnetic Pull</h2>
+        <span class="mono-badge">pointer</span>
+      </div>
+      <p>Subtle cursor attraction without overshoot.</p>
+      <button class="btn" id="magBtn" style="margin-top: auto;">Hover Near Me</button>
+    </section>
+
     <section class="card">
-      <h2>2. 3D GPU Tilt</h2>
-      <p>Hover & move cursor across the surface.</p>
+      <div class="card-header">
+        <h2>3. 3D Perspective Tilt</h2>
+        <span class="mono-badge">preserve-3d</span>
+      </div>
+      <p>Move your cursor across the elevated surface.</p>
       <div class="tilt-box" id="tiltCard">Move Cursor Here</div>
     </section>
 
-    <!-- 3. Magnetic Button -->
     <section class="card">
-      <h2>3. Magnetic Pull</h2>
-      <p>Cursor-attracted interactive trigger.</p>
-      <button class="btn" id="magBtn" style="margin: auto 0;">Hover Near Me</button>
-    </section>
-
-    <!-- 4. Stagger Reveal -->
-    <section class="card">
-      <h2>4. Staggered Reveal (WAAPI)</h2>
+      <div class="card-header">
+        <h2>4. Staggered Reveal</h2>
+        <span class="mono-badge">WAAPI</span>
+      </div>
       <p>Compositor-thread cascade entrance.</p>
       <div class="stagger-list" id="staggerList">
         <div class="stagger-item">01</div>
@@ -145,22 +294,29 @@
         <div class="stagger-item">03</div>
         <div class="stagger-item">04</div>
       </div>
-      <button class="btn" onclick="runStagger()">Replay Stagger</button>
+      <button class="btn btn-ghost" onclick="runStagger()">Replay Stagger</button>
     </section>
 
-    <!-- 5. SVG Draw-In -->
-    <section class="card">
-      <h2>5. Vector Path Draw-In</h2>
-      <p>Stroke-dasharray length interpolation.</p>
-      <svg viewBox="0 0 220 60" width="100%" height="60">
-        <path id="svgPath" d="M 10 45 Q 55 5, 110 30 T 210 15"
-              fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+    <section class="card wide" style="grid-column: span 12;">
+      <div class="card-header">
+        <h2>5. Vector Path Draw-In</h2>
+        <span class="mono-badge">strokeDashoffset</span>
+      </div>
+      <svg viewBox="0 0 440 60" width="100%" height="60">
+        <path id="svgPath" d="M 10 45 Q 110 5, 220 30 T 430 15"
+              fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
       </svg>
-      <button class="btn" onclick="runSvg()">Draw Vector</button>
+      <button class="btn btn-ghost" onclick="runSvg()">Draw Vector</button>
     </section>
   </main>
 
   <script>
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
     const SPRINGS = {
       snappy: { stiffness: 420, damping: 30, mass: 1.0 },
       bouncy: { stiffness: 300, damping: 15, mass: 1.0 },
@@ -171,7 +327,7 @@
 
     function launchSpring(preset) {
       if (cancelSpring) cancelSpring();
-      ballTarget = ballTarget === 0 ? 180 : 0;
+      ballTarget = ballTarget === 0 ? 280 : 0;
       const cfg = SPRINGS[preset];
       let vel = 0, last = performance.now(), active = true;
 
@@ -194,26 +350,24 @@
       requestAnimationFrame(tick);
     }
 
-    // 3D Tilt
     const tilt = document.getElementById('tiltCard');
     tilt.addEventListener('pointermove', (e) => {
       const r = tilt.getBoundingClientRect();
       const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
       tilt.style.transition = 'transform 80ms ease-out';
-      tilt.style.transform = `perspective(900px) rotateX(${-ny * 14}deg) rotateY(${nx * 14}deg) scale3d(1.03,1.03,1.03)`;
+      tilt.style.transform = `perspective(900px) rotateX(${-ny * 10}deg) rotateY(${nx * 10}deg) scale3d(1.02,1.02,1.02)`;
     });
     tilt.addEventListener('pointerleave', () => {
       tilt.style.transition = 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1)';
       tilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
     });
 
-    // Magnetic Button
     const mag = document.getElementById('magBtn');
     mag.addEventListener('pointermove', (e) => {
       const r = mag.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.35;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.3;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
       mag.style.transition = 'transform 100ms ease-out';
       mag.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     });
@@ -222,28 +376,26 @@
       mag.style.transform = 'translate3d(0, 0, 0)';
     });
 
-    // Stagger Reveal
     function runStagger() {
       const items = document.querySelectorAll('#staggerList .stagger-item');
       items.forEach((el, i) => {
         el.animate(
           [
-            { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.92)' },
+            { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.95)' },
             { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
           ],
-          { duration: 420, delay: i * 55, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
+          { duration: 380, delay: i * 45, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
         );
       });
     }
 
-    // SVG Draw-In
     function runSvg() {
       const p = document.getElementById('svgPath');
       const len = p.getTotalLength();
       p.style.strokeDasharray = len;
       p.style.strokeDashoffset = len;
       p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
-        duration: 900,
+        duration: 850,
         easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
         fill: 'forwards'
       });

@@ -19,7 +19,7 @@ AetherMotion is a clean-room, cross-platform animation system built around a sin
 
 ```text
 AetherMotion/
-├── specs/                    # Shared Motion Tokens (springs.json, easings.json)
+├── specs/                    # Shared Motion & Color Tokens (springs.json, easings.json, colors.json)
 ├── core-math/                # Identical Spring Physics Solver in TS, Kotlin & C#
 ├── packages/
 │   ├── web/                  # @aethermotion/web (TypeScript, WAAPI, 3D Tilt, SVG)
@@ -28,7 +28,8 @@ AetherMotion/
 ├── demos/
 │   └── web-playground/       # Interactive HTML5 playground (open in browser)
 └── docs/
-    └── ANIMATION_CATALOG.md  # Full animation catalog & implementation roadmap
+    ├── ANIMATION_CATALOG.md  # Full animation catalog & implementation roadmap
+    └── ANTI_SLOP_DESIGN.md   # Human-crafted dark color system (no AI-slop gradients)
 ```
 
 ---

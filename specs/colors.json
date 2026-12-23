@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MAXCESxWINS/AetherMotion/main/specs/colors.json",
+  "version": "1.0.0",
+  "author": "MAXCESxWINS",
+  "philosophy": "Human-crafted, non-generic dark palettes. Zero purple-cyan gradients, zero neon glows, tonal surface layering, and restrained single-accent discipline.",
+  "themes": {
+    "obsidian-brass": {
+      "name": "Obsidian Brass",
+      "description": "Industrial, architectural dark mode with brushed brass accent.",
+      "background": "#141416",
+      "surface": "#1C1C20",
+      "surfaceElevated": "#242429",
+      "border": "#2E2E35",
+      "textPrimary": "#F4F4F0",
+      "textMuted": "#8E8E98",
+      "accent": "#D4A574",
+      "accentText": "#141416"
+    },
+    "ember-stone": {
+      "name": "Ember Stone",
+      "description": "Warm charcoal base with muted terracotta/amber accent.",
+      "background": "#1C1917",
+      "surface": "#262220",
+      "surfaceElevated": "#302B28",
+      "border": "#3A3430",
+      "textPrimary": "#F5F5F4",
+      "textMuted": "#A8A29E",
+      "accent": "#E07A38",
+      "accentText": "#1C1917"
+    },
+    "sage-studio": {
+      "name": "Sage Studio",
+      "description": "Deep forest-charcoal undertone with calm, organic sage accent.",
+      "background": "#151915",
+      "surface": "#1E241E",
+      "surfaceElevated": "#272F27",
+      "border": "#323C32",
+      "textPrimary": "#EDF2EB",
+      "textMuted": "#94A396",
+      "accent": "#7CA982",
+      "accentText": "#151915"
+    }
+  }
+}
