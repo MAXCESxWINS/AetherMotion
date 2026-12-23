@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MAXCESxWINS/AetherMotion/main/specs/springs.json",
+  "version": "1.0.0",
+  "presets": {
+    "snappy": {
+      "stiffness": 420,
+      "damping": 30,
+      "mass": 1.0,
+      "description": "Crisp, responsive UI feedback for buttons, toggles, and micro-interactions."
+    },
+    "bouncy": {
+      "stiffness": 300,
+      "damping": 15,
+      "mass": 1.0,
+      "description": "Playful overshoot for badges, modals, and celebratory pop-ins."
+    },
+    "smooth": {
+      "stiffness": 200,
+      "damping": 26,
+      "mass": 1.0,
+      "description": "Fluid, zero-overshoot motion for page transitions and drawers."
+    },
+    "heavy": {
+      "stiffness": 180,
+      "damping": 28,
+      "mass": 1.8,
+      "description": "Grounded, high-inertia feel for large desktop windows and hero cards."
+    },
+    "gentle": {
+      "stiffness": 120,
+      "damping": 20,
+      "mass": 1.0,
+      "description": "Soft ambient drift for floating cards, tooltips, and background elements."
+    }
+  }
+}
